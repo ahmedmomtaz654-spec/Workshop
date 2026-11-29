@@ -1,0 +1,1954 @@
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --main-color: #ffc222;
+  --sec-color: #ee284b;
+  --third-color: #00a149;
+  --text-color: #212121;
+  --muted-color: #5c5c5b;
+}
+
+body {
+  font-family: "Oswald", sans-serif;
+}
+
+/* global css */
+a {
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  width: 100%;
+}
+
+.container {
+  width: 75%;
+  margin: auto;
+}
+
+/* ==================================== start navbar ====================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: #fff;
+  box-shadow: 2px 2px 10px #000;
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar .nav-list {
+  display: flex;
+  gap: 15px;
+}
+
+.navbar .nav-list li a {
+  color: var(--text-color);
+  font-weight: 500;
+  font-size: 20px;
+  transition: 0.3s;
+  position: relative;
+}
+
+.navbar .nav-list li a::after {
+  content: "";
+  height: 2px;
+  width: 0;
+  background-color: var(--main-color);
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transition: 0.3s;
+}
+
+.navbar .nav-list li a:hover::after {
+  width: 50%;
+}
+
+.navbar .nav-list li a:hover {
+  color: var(--main-color);
+}
+
+.navbar .nav-form {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.navbar .nav-form .shopping {
+  color: var(--third-color);
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.navbar .nav-form button {
+  padding: 12px 35px;
+  border-radius: 8px;
+  background-color: var(--main-color);
+  border: 2px solid var(--main-color);
+  cursor: pointer;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.navbar .nav-form .list {
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* ==================================== end navbar ====================== */
+
+
+/* ==================================== start hero ====================== */
+.hero {
+  background-image: url("../img/hero-bg.jpg");
+  height: calc(100vh - 77.7px);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.hero .container {
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero .hero-content h3 {
+  font-size: 20px;
+  color: var(--main-color);
+}
+
+.hero .hero-content h1 {
+  font-size: 100px;
+  color: #fff;
+  line-height: 100px;
+}
+
+.hero .hero-content p {
+  color: #fff;
+  font-size: 25px;
+  margin-top: 25px;
+}
+
+.hero .hero-content p span {
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.hero .hero-content button {
+  padding: 15px 30px;
+  border-radius: 8px;
+  color: #fff;
+  background-color: var(--third-color);
+  border: var(--third-color) 2px solid;
+  cursor: pointer;
+  margin-top: 25px;
+  font-size: 22px;
+  text-transform: capitalize;
+  transition: 0.3s;
+}
+
+.hero .hero-content button:hover {
+  background-color: var(--main-color);
+  border: var(--main-color) 2px solid;
+}
+
+.hero .hero-vip {
+  color: var(--main-color);
+}
+
+/* ---------- burger: ingredients drop -> hop -> spin -> float ---------- */
+.hero .hero-burger {
+  position: relative;
+  width: 38%;
+}
+
+.hero .burger-stack {
+  position: relative;
+  aspect-ratio: 726 / 677;
+  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.35));
+  animation:
+    stack-shake 4.2s linear both,
+    burger-hop 0.8s ease-in-out 4.4s both,
+    burger-float 4s ease-in-out 5.2s infinite;
+}
+
+/* every ingredient falls on its own */
+.hero .burger-stack .ing {
+  position: absolute;
+  z-index: var(--i);
+  perspective: 900px;
+  transform-origin: 50% 100%;
+  animation: ing-drop var(--dur, 1.3s) both;
+  animation-delay: var(--dl, 0.3s);
+}
+
+.hero .burger-stack .ing img {
+  display: block;
+  animation: ing-spin 1.3s ease-in-out both;
+  animation-delay: calc(5.2s + var(--i) * 0.06s);
+}
+
+/* ingredient drop animation */
+@keyframes ing-drop {
+  0% {
+    opacity: 0;
+    transform: translate(var(--sx), -90vh) rotate(var(--r));
+    animation-timing-function: cubic-bezier(0.6, 0, 1, 0.55);
+  }
+
+  4% {
+    opacity: 1;
+  }
+
+  40% {
+    opacity: 1;
+    transform: translate(var(--lx), 0) rotate(var(--lr)) scale(1, 1);
+    animation-timing-function: ease-out;
+  }
+
+  44% {
+    transform: translate(var(--lx), 0) rotate(var(--lr)) scale(1.1, var(--sy));
+    animation-timing-function: ease-out;
+  }
+
+  56% {
+    transform: translate(calc(var(--lx) * 0.4), var(--bounce))
+      rotate(calc(var(--lr) * -0.7)) scale(0.98, 1.04);
+    animation-timing-function: ease-in;
+  }
+
+  68% {
+    transform: translate(calc(var(--lx) * 0.3), 0) rotate(calc(var(--lr) * 0.5))
+      scale(1.05, 0.95);
+    animation-timing-function: ease-out;
+  }
+
+  76% {
+    transform: translate(calc(var(--lx) * 0.1), calc(var(--bounce) * 0.25))
+      rotate(calc(var(--lr) * -0.25));
+    animation-timing-function: ease-in;
+  }
+
+  86% {
+    transform: translate(0, 0) rotate(calc(var(--lr) * 0.12)) scale(1.02, 0.98);
+    animation-timing-function: ease-out;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0) scale(1, 1);
+  }
+}
+
+/* the whole burger shakes */
+@keyframes stack-shake {
+  0% { translate: 0px 0px; rotate: 0deg; }
+  19.524% { translate: 0px 0px; rotate: 0deg; }
+  20.476% { translate: -5.4px 9px; rotate: -0.5deg; }
+  21.667% { translate: 4.5px -3.1px; rotate: 0.4deg; }
+  23.095% { translate: -2.2px 1.3px; rotate: -0.15deg; }
+  24.762% { translate: 0px 0px; rotate: 0deg; }
+  27.857% { translate: 0px 0px; rotate: 0deg; }
+  28.19% { translate: 0px 0px; rotate: 0deg; }
+  28.81% { translate: 5.4px 9px; rotate: 0.5deg; }
+  29.143% { translate: -1.9px 3.1px; rotate: -0.5deg; }
+  30.0% { translate: -4.5px -3.1px; rotate: -0.4deg; }
+  30.333% { translate: 1.6px -1.1px; rotate: 0.4deg; }
+  31.429% { translate: 2.2px 1.3px; rotate: 0.15deg; }
+  31.762% { translate: -0.8px 0.5px; rotate: -0.15deg; }
+  33.095% { translate: 0px 0px; rotate: 0deg; }
+  33.429% { translate: 0px 0px; rotate: 0deg; }
+  36.524% { translate: 0px 0px; rotate: 0deg; }
+  37.476% { translate: 1.9px 3.1px; rotate: 0.5deg; }
+  38.667% { translate: -1.6px -1.1px; rotate: -0.4deg; }
+  39.524% { translate: 0px 0px; rotate: 0deg; }
+  40.095% { translate: 0.8px 0.5px; rotate: 0.15deg; }
+  40.476% { translate: -3.0px 5px; rotate: -0.5deg; }
+  41.667% { translate: 2.5px -1.8px; rotate: 0.4deg; }
+  41.762% { translate: 0px 0px; rotate: 0deg; }
+  43.095% { translate: -1.2px 0.8px; rotate: -0.15deg; }
+  44.762% { translate: 0px 0px; rotate: 0deg; }
+  46.905% { translate: 0px 0px; rotate: 0deg; }
+  47.857% { translate: 3.0px 5px; rotate: 0.5deg; }
+  48.857% { translate: 0px 0px; rotate: 0deg; }
+  49.048% { translate: -2.5px -1.8px; rotate: -0.4deg; }
+  49.81% { translate: 1.1px 1.8px; rotate: 0.5deg; }
+  50.476% { translate: 1.2px 0.8px; rotate: 0.15deg; }
+  51.0% { translate: -0.9px -0.6px; rotate: -0.4deg; }
+  52.143% { translate: 0px 0px; rotate: 0deg; }
+  52.429% { translate: 0.4px 0.3px; rotate: 0.15deg; }
+  54.095% { translate: 0px 0px; rotate: 0deg; }
+  55.571% { translate: 0px 0px; rotate: 0deg; }
+  56.524% { translate: 1.1px 1.8px; rotate: 0.5deg; }
+  57.714% { translate: -0.9px -0.6px; rotate: -0.4deg; }
+  59.143% { translate: 0.4px 0.3px; rotate: 0.15deg; }
+  59.762% { translate: 0px 0px; rotate: 0deg; }
+  60.714% { translate: -2.4px 4px; rotate: -0.5deg; }
+  60.81% { translate: 0px 0px; rotate: 0deg; }
+  61.905% { translate: 2.0px -1.4px; rotate: 0.4deg; }
+  63.333% { translate: -1.0px 0.6px; rotate: -0.15deg; }
+  65.0% { translate: 0px 0px; rotate: 0deg; }
+  68.095% { translate: 0px 0px; rotate: 0deg; }
+  69.048% { translate: -2.4px 4px; rotate: -0.5deg; }
+  69.095% { translate: 0px 0px; rotate: 0deg; }
+  70.048% { translate: -0.8px 1.4px; rotate: -0.5deg; }
+  70.238% { translate: 2.0px -1.4px; rotate: 0.4deg; }
+  71.238% { translate: 0.7px -0.5px; rotate: 0.4deg; }
+  71.667% { translate: -1.0px 0.6px; rotate: -0.15deg; }
+  72.667% { translate: -0.3px 0.2px; rotate: -0.15deg; }
+  73.333% { translate: 0px 0px; rotate: 0deg; }
+  74.333% { translate: 0px 0px; rotate: 0deg; }
+  77.429% { translate: 0px 0px; rotate: 0deg; }
+  78.381% { translate: 0.8px 1.4px; rotate: 0.5deg; }
+  79.571% { translate: -0.7px -0.5px; rotate: -0.4deg; }
+  80.0% { translate: 0px 0px; rotate: 0deg; }
+  80.952% { translate: -7.2px 12px; rotate: -0.5deg; }
+  81.0% { translate: 0.3px 0.2px; rotate: 0.15deg; }
+  82.143% { translate: 6.0px -4.2px; rotate: 0.4deg; }
+  82.667% { translate: 0px 0px; rotate: 0deg; }
+  83.571% { translate: -3.0px 1.8px; rotate: -0.15deg; }
+  85.238% { translate: 0px 0px; rotate: 0deg; }
+  89.333% { translate: 0px 0px; rotate: 0deg; }
+  90.286% { translate: 2.5px 4.2px; rotate: 0.5deg; }
+  91.476% { translate: -2.1px -1.5px; rotate: -0.4deg; }
+  92.905% { translate: 1.0px 0.6px; rotate: 0.15deg; }
+  94.571% { translate: 0px 0px; rotate: 0deg; }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+
+@keyframes ing-spin {
+  from {
+    transform: rotateY(0);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+/* small hop up, then back down */
+@keyframes burger-hop {
+  0% { transform: translateY(0); }
+  40% {
+    transform: translateY(-60px);
+    animation-timing-function: ease-in;
+  }
+  75% { transform: translateY(0); }
+  88% { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+
+/* then keep floating */
+@keyframes burger-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  25% {
+    transform: translateY(-10px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(0);
+  }
+  75% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+/* soft contact shadow */
+.hero .burger-shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -5%;
+  height: 7%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.55),
+    transparent 70%
+  );
+  filter: blur(6px);
+  opacity: 0;
+  animation:
+    shadow-in 0.5s ease-out 1s forwards,
+    shadow-hop 0.8s ease-in-out 4.4s,
+    shadow-float 4s ease-in-out 5.2s infinite;
+}
+
+@keyframes shadow-in {
+  to { opacity: 1; }
+}
+
+@keyframes shadow-hop {
+  0%, 100% { transform: scaleX(1); }
+  40% { transform: scaleX(0.7); }
+}
+
+@keyframes shadow-float {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.85); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .burger-stack,
+  .hero .burger-stack .ing,
+  .hero .burger-stack .ing img,
+  .hero .burger-shadow {
+    animation: none;
+  }
+
+  .hero .burger-shadow {
+    opacity: 1;
+  }
+}
+
+/* ---------- smoke, sparks and flying bits ---------- */
+.hero .burger-stack {
+  z-index: 1;
+}
+
+.hero .burger-shadow {
+  z-index: 0;
+}
+
+.hero .smoke,
+.hero .sparks,
+.hero .bits {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* smoke behind the burger */
+.hero .smoke-back {
+  z-index: 0;
+  left: -30%;
+  width: 160%;
+  bottom: -26%;
+  height: 85%;
+}
+
+.hero .puff {
+  position: absolute;
+  bottom: -25%;
+  aspect-ratio: 1;
+  opacity: 0;
+  animation: smoke-rise var(--t, 9s) ease-out var(--d, 1s) infinite both;
+  will-change: transform, opacity;
+}
+
+@keyframes smoke-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 10%) scale(0.5) rotate(0);
+  }
+
+  18% {
+    opacity: var(--o, 0.5);
+  }
+
+  70% {
+    opacity: calc(var(--o, 0.5) * 0.55);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0), -105%) scale(1.5) rotate(var(--rot, 25deg));
+  }
+}
+
+/* low fog in front */
+.hero .smoke-front {
+  z-index: 2;
+  left: -28%;
+  width: 156%;
+  bottom: -17%;
+  height: 34%;
+  overflow: visible;
+}
+
+.hero .fog {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  animation:
+    fog-in 2s ease-out 1.2s forwards,
+    fog-drift 14s ease-in-out 1.2s infinite alternate;
+}
+
+.hero .fog-1 {
+  bottom: 0;
+  --fo: 0.75;
+}
+
+.hero .fog-2 {
+  bottom: 8%;
+  --fo: 0.55;
+  animation-duration: 2s, 18s;
+  animation-direction: normal, alternate-reverse;
+  transform: scaleX(-1);
+}
+
+@keyframes fog-in {
+  to { opacity: var(--fo, 0.45); }
+}
+
+@keyframes fog-drift {
+  from { margin-left: -7%; }
+  to { margin-left: 7%; }
+}
+
+/* embers */
+.hero .sparks {
+  z-index: 2;
+  inset: 0;
+}
+
+.hero .spark {
+  position: absolute;
+  width: var(--s, 4px);
+  height: var(--s, 4px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff1b8 0%, #ffb02e 45%, #ff5a1a 100%);
+  box-shadow: 0 0 8px 2px rgba(255, 150, 40, 0.75);
+  opacity: 0;
+  animation: spark-rise var(--t, 4s) ease-out var(--d, 2s) infinite both;
+}
+
+@keyframes spark-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 20px), calc(var(--h, 160px) * -1)) scale(0.2);
+  }
+}
+
+/* flying bits */
+.hero .bits {
+  inset: 0;
+}
+
+.hero .bit {
+  position: absolute;
+  z-index: var(--z, 0);
+  opacity: 0;
+  animation: bit-burst 1s cubic-bezier(0.2, 1.3, 0.4, 1) calc(4.5s + var(--d, 0s)) both;
+}
+
+.hero .bit img {
+  display: block;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.35)) blur(var(--b, 0px));
+  animation: bit-float var(--t, 6s) ease-in-out calc(5.5s + var(--d, 0s)) infinite alternate;
+}
+
+@keyframes bit-burst {
+  0% {
+    opacity: 0;
+    transform: translate(var(--fx), var(--fy)) scale(0.2) rotate(var(--r0));
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(var(--r1));
+  }
+}
+
+@keyframes bit-float {
+  from {
+    transform: translate(0, 0) rotate(0);
+  }
+
+  to {
+    transform: translate(var(--dx, 8px), var(--dy, -10px)) rotate(12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .puff,
+  .hero .spark {
+    display: none;
+  }
+
+  .hero .fog {
+    animation: none;
+    opacity: 0.35;
+  }
+
+  .hero .bit {
+    animation: none;
+    opacity: 1;
+  }
+
+  .hero .bit img {
+    animation: none;
+  }
+}
+
+/* ==================================== end hero ====================== */
+
+
+/* ==================================== start food ====================== */
+.food {
+  background-color: #f5f8fd;
+  padding: 100px 0;
+}
+
+.food .food-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.food .food-header .header-content h4 {
+  color: var(--third-color);
+  font-size: 18px;
+}
+
+.food .food-header .header-content h2 {
+  color: var(--text-color);
+  font-size: 60px;
+  font-weight: bold;
+}
+
+.food .food-header .header-arrows {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.food .food-header .header-arrows span {
+  cursor: pointer;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  color: var(--main-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.food .food-header .header-arrows .active {
+  color: #fff;
+  background-color: var(--main-color);
+}
+
+.food .food-header .header-arrows span:hover {
+  color: #fff;
+  background-color: var(--main-color);
+}
+
+.food .cards {
+  margin-top: 50px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.food .cards .card {
+  background: #fff;
+  border-radius: 5px;
+  padding: 15px 25px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.food .cards img {
+  transition: 0.3s;
+}
+
+.food .cards .card:hover img {
+  transform: scale(1.3);
+}
+
+.food .cards .card h4 {
+  color: var(--text-color);
+  text-align: center;
+  font-size: 18px;
+}
+
+.food .cards .card p {
+  color: var(--main-color);
+  text-align: center;
+}
+
+/* ==================================== end food ====================== */
+
+
+/* ==================================== start offer ====================== */
+.offer {
+  margin-bottom: 100px;
+  background-image: url("../img/bg.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  color: #fff;
+  height: 600px;
+  background-attachment: fixed;
+}
+
+.offer .container {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.offer .offer-content {
+  text-align: center;
+}
+
+.offer .offer-content h2 {
+  font-size: 60px;
+}
+
+.offer .offer-content h5 {
+  font-size: 30px;
+}
+
+.offer .offer-content p {
+  font-size: 22px;
+}
+
+.offer .offer-content button {
+  padding: 15px 35px;
+  margin-top: 25px;
+  border-radius: 8px;
+  background-color: #ee284b;
+  border: #ee284b 2px solid;
+  color: #fff;
+  cursor: pointer;
+  text-transform: capitalize;
+  transition: 0.3s;
+}
+
+.offer .offer-content button:hover {
+  background-color: var(--main-color);
+  border: var(--main-color) 2px solid;
+}
+
+/* ==================================== end offer ====================== */
+
+
+/* =========================================================
+   TASTANEST - PREMIUM MOTION UPDATE
+   Keeps the original burger animation and adds polished
+   motion to the hero content, food cards and buttons.
+   ========================================================= */
+
+/* ---------- HERO COPY REVEAL ---------- */
+.hero .hero-content {
+  position: relative;
+  z-index: 3;
+}
+
+.hero .hero-content h3,
+.hero .hero-content h1,
+.hero .hero-content p,
+.hero .hero-content button {
+  opacity: 0;
+  animation: hero-copy-reveal 0.85s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+.hero .hero-content h3 {
+  animation-delay: 0.25s;
+}
+
+.hero .hero-content h1 {
+  animation-delay: 0.42s;
+}
+
+.hero .hero-content p {
+  animation-delay: 0.62s;
+}
+
+.hero .hero-content button {
+  animation-delay: 0.82s;
+}
+
+@keyframes hero-copy-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+.hero .hero-content h1 {
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+
+.hero .hero-content .hero-vip {
+  display: inline-block;
+  text-shadow: 0 0 24px rgba(255, 194, 34, 0.2);
+}
+
+/* ---------- PREMIUM BUTTON MOTION ---------- */
+.hero .hero-content button,
+.offer .offer-content button,
+.navbar .nav-form button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.hero .hero-content button::before,
+.offer .offer-content button::before,
+.navbar .nav-form button::before {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -75%;
+  width: 45%;
+  height: 220%;
+  background: rgba(255, 255, 255, 0.28);
+  transform: rotate(25deg);
+  transition: left 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: -1;
+}
+
+.hero .hero-content button::after,
+.offer .offer-content button::after {
+  content: "→";
+  display: inline-block;
+  margin-left: 12px;
+  transition: transform 0.3s ease;
+}
+
+.hero .hero-content button:hover,
+.offer .offer-content button:hover,
+.navbar .nav-form button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+.hero .hero-content button:hover::before,
+.offer .offer-content button:hover::before,
+.navbar .nav-form button:hover::before {
+  left: 140%;
+}
+
+.hero .hero-content button:hover::after,
+.offer .offer-content button:hover::after {
+  transform: translateX(5px);
+}
+
+.hero .hero-content button:active,
+.offer .offer-content button:active,
+.navbar .nav-form button:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* ---------- FOOD SECTION HEADER ---------- */
+.food .food-header .header-content h4 {
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.food .food-header .header-content h2 {
+  line-height: 1.12;
+  letter-spacing: -1px;
+}
+
+.food .food-header .header-arrows span {
+  border: 1px solid rgba(255, 194, 34, 0.35);
+}
+
+.food .food-header .header-arrows span:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(255, 194, 34, 0.25);
+}
+
+/* ---------- FOUR PRODUCT CARDS ---------- */
+.food .cards {
+  align-items: stretch;
+  gap: 24px;
+}
+
+.food .cards .card {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 25%;
+  padding: 24px 20px 22px;
+  border: 1px solid rgba(33, 33, 33, 0.045);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(24, 34, 48, 0.055);
+  overflow: hidden;
+  transform: translateY(0);
+  will-change: transform;
+}
+
+.food .cards .card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 194, 34, 0.13),
+    transparent 48%,
+    rgba(0, 161, 73, 0.055)
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.food .cards .card::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 0;
+  height: 3px;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(90deg, var(--main-color), var(--sec-color));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.4s ease;
+}
+
+.food .cards .card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 20px 38px rgba(24, 34, 48, 0.13);
+}
+
+.food .cards .card:hover::before {
+  opacity: 1;
+}
+
+.food .cards .card:hover::after {
+  transform: scaleX(1);
+}
+
+.food .cards .card img {
+  display: block;
+  width: 100%;
+  max-width: 190px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  margin: 0 auto 12px;
+  transform: translateY(0) scale(1);
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.08));
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1),
+    filter 0.55s ease;
+}
+
+.food .cards .card:hover img {
+  transform: translateY(-7px) scale(1.09) rotate(-2deg);
+  filter: drop-shadow(0 15px 12px rgba(0, 0, 0, 0.15));
+}
+
+.food .cards .card h4 {
+  margin-top: 4px;
+  font-size: 21px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.food .cards .card p {
+  margin-top: 5px;
+  font-size: 15px;
+  letter-spacing: 0.4px;
+  color: var(--muted-color);
+  transition: color 0.3s ease;
+}
+
+.food .cards .card:hover h4 {
+  color: var(--third-color);
+  transform: translateY(-2px);
+}
+
+.food .cards .card:hover p {
+  color: var(--sec-color);
+}
+
+/* Scroll-triggered entrance. Supported browsers animate each card
+   as it enters the viewport; other browsers keep the cards visible. */
+@supports (animation-timeline: view()) {
+  .food .cards .card {
+    animation: food-card-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 75%;
+  }
+
+  .food .cards .card:nth-child(1) { animation-delay: 0ms; }
+  .food .cards .card:nth-child(2) { animation-delay: 70ms; }
+  .food .cards .card:nth-child(3) { animation-delay: 140ms; }
+  .food .cards .card:nth-child(4) { animation-delay: 210ms; }
+}
+
+@keyframes food-card-reveal {
+  from {
+    opacity: 0.25;
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* ---------- OFFER SECTION DETAILS ---------- */
+.offer .offer-content h5,
+.offer .offer-content h2,
+.offer .offer-content p,
+.offer .offer-content button {
+  text-shadow: 0 5px 22px rgba(0, 0, 0, 0.22);
+}
+
+.offer .offer-content button {
+  box-shadow: 0 8px 20px rgba(238, 40, 75, 0.22);
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+.hero .hero-content button:focus-visible,
+.offer .offer-content button:focus-visible,
+.navbar .nav-form button:focus-visible,
+.food .header-arrows span:focus-visible {
+  outline: 3px solid var(--third-color);
+  outline-offset: 4px;
+}
+
+/* ---------- RESPONSIVE POLISH ---------- */
+@media (max-width: 1100px) {
+  .container {
+    width: 88%;
+  }
+
+  .hero .hero-content h1 {
+    font-size: clamp(64px, 8vw, 88px);
+    line-height: 0.98;
+  }
+
+  .hero .hero-burger {
+    width: 43%;
+  }
+
+  .food .food-header .header-content h2 {
+    font-size: 48px;
+  }
+
+  .food .cards {
+    gap: 16px;
+  }
+
+  .food .cards .card {
+    padding: 20px 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 90%;
+  }
+
+  .hero {
+    min-height: 760px;
+    height: auto;
+  }
+
+  .hero .container {
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    padding-top: 65px;
+    padding-bottom: 55px;
+  }
+
+  .hero .hero-content {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero .hero-content h3 {
+    font-size: 17px;
+  }
+
+  .hero .hero-content h1 {
+    font-size: clamp(58px, 13vw, 82px);
+    line-height: 0.98;
+  }
+
+  .hero .hero-content p {
+    margin-top: 16px;
+  }
+
+  .hero .hero-content button {
+    margin-top: 18px;
+  }
+
+  .hero .hero-burger {
+    width: min(78%, 430px);
+    margin: 0 auto;
+  }
+
+  .food {
+    padding: 72px 0;
+  }
+
+  .food .food-header .header-content h2 {
+    font-size: clamp(36px, 7vw, 48px);
+  }
+
+  .food .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .food .cards .card {
+    max-width: none;
+    padding: 18px 14px;
+  }
+
+  .food .cards .card img {
+    max-width: 160px;
+  }
+
+  .offer {
+    height: 480px;
+    background-attachment: scroll;
+  }
+
+  .offer .offer-content h2 {
+    font-size: clamp(40px, 8vw, 54px);
+  }
+}
+
+@media (max-width: 480px) {
+  .food .food-header {
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .food .food-header .header-content h4 {
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .food .food-header .header-content h2 {
+    font-size: 34px;
+  }
+
+  .food .food-header .header-arrows {
+    gap: 8px;
+  }
+
+  .food .food-header .header-arrows span {
+    width: 38px;
+    height: 38px;
+  }
+
+  .food .cards {
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .food .cards .card {
+    padding: 14px 10px 16px;
+  }
+
+  .food .cards .card h4 {
+    font-size: 18px;
+  }
+
+  .food .cards .card p {
+    font-size: 13px;
+  }
+
+  .hero .hero-burger {
+    width: 90%;
+  }
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-content h3,
+  .hero .hero-content h1,
+  .hero .hero-content p,
+  .hero .hero-content button,
+  .food .cards .card {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .food .cards .card,
+  .food .cards .card img,
+  .hero .hero-content button,
+  .offer .offer-content button,
+  .navbar .nav-form button {
+    transition: none !important;
+  }
+}
+/* Hero VIP Text Animation */
+.hero-vip {
+  display: inline-block;
+  position: relative;
+  color: #ffc222;
+  animation: chickenReveal 1s ease-out both,
+             chickenGlow 3s ease-in-out 1s infinite;
+  transform-origin: center;
+}
+
+/* Reveal Animation */
+@keyframes chickenReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(45px) scale(0.8);
+    filter: blur(12px);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.05);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Golden Glow */
+@keyframes chickenGlow {
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(255, 194, 34, 0.2);
+  }
+
+  50% {
+    text-shadow:
+      0 0 12px rgba(255, 194, 34, 0.7),
+      0 0 25px rgba(255, 194, 34, 0.35);
+  }
+}
+
+
+/* =========================================================
+   TASTANEST - FOUR FOOD PRODUCT ANIMATIONS
+   Product order: Pizza / Fries / Burger / Special dish
+   ========================================================= */
+
+/* Shared product stage */
+.food .cards .card .product-art {
+  position: relative;
+  width: 100%;
+  max-width: 190px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 12px;
+  display: block;
+  isolation: isolate;
+}
+
+.food .cards .card .product-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  margin: 0;
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.08));
+}
+
+/* Keep individual product animations in control on hover */
+.food .cards .card:hover .product-art img {
+  transform: none;
+}
+
+/* ==================== 1. PIZZA ==================== */
+
+.pizza-art .pizza-piece {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  animation: pizza-slices 7s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.pizza-art .pizza-piece img {
+  clip-path: var(--slice);
+}
+
+.pizza-art .slice-1 {
+  --slice: polygon(50% 50%, 50% 0%, 85.36% 14.64%);
+  --dx: 0px;
+  --dy: -17px;
+  --spin: 45deg;
+  animation-delay: 0s;
+}
+
+.pizza-art .slice-2 {
+  --slice: polygon(50% 50%, 85.36% 14.64%, 100% 50%);
+  --dx: 17px;
+  --dy: -1px;
+  --spin: 90deg;
+  animation-delay: 0.025s;
+}
+
+.pizza-art .slice-3 {
+  --slice: polygon(50% 50%, 100% 50%, 85.36% 85.36%);
+  --dx: 17px;
+  --dy: 15px;
+  --spin: 135deg;
+  animation-delay: 0.05s;
+}
+
+.pizza-art .slice-4 {
+  --slice: polygon(50% 50%, 85.36% 85.36%, 50% 100%);
+  --dx: 1px;
+  --dy: 19px;
+  --spin: 180deg;
+  animation-delay: 0.075s;
+}
+
+.pizza-art .slice-5 {
+  --slice: polygon(50% 50%, 50% 100%, 14.64% 85.36%);
+  --dx: -16px;
+  --dy: 17px;
+  --spin: 225deg;
+  animation-delay: 0.1s;
+}
+
+.pizza-art .slice-6 {
+  --slice: polygon(50% 50%, 14.64% 85.36%, 0% 50%);
+  --dx: -19px;
+  --dy: 0px;
+  --spin: 270deg;
+  animation-delay: 0.125s;
+}
+
+.pizza-art .slice-7 {
+  --slice: polygon(50% 50%, 0% 50%, 14.64% 14.64%);
+  --dx: -16px;
+  --dy: -16px;
+  --spin: 315deg;
+  animation-delay: 0.15s;
+}
+
+.pizza-art .slice-8 {
+  --slice: polygon(50% 50%, 14.64% 14.64%, 50% 0%);
+  --dx: 0px;
+  --dy: -19px;
+  --spin: 360deg;
+  animation-delay: 0.175s;
+}
+
+@keyframes pizza-slices {
+  0%, 13%, 83%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+
+  30% {
+    transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--spin));
+  }
+
+  55%, 65% {
+    transform: translate3d(var(--dx), var(--dy), 0)
+      rotate(calc(var(--spin) + 180deg));
+  }
+
+  78% {
+    transform: translate3d(0, 0, 0) rotate(360deg);
+  }
+}
+
+/* ==================== 2. FRENCH FRIES ==================== */
+
+.fries-art .fries-packet,
+.fries-art .fries-falling {
+  position: absolute;
+  inset: 0;
+}
+
+.fries-art .fries-packet {
+  clip-path: polygon(0 43%, 100% 43%, 100% 100%, 0 100%);
+}
+
+.fries-art .fries-falling {
+  clip-path: polygon(0 0, 100% 0, 100% 61%, 0 61%);
+  animation: fries-drop 3.2s cubic-bezier(0.2, 0.75, 0.25, 1) infinite;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+
+@keyframes fries-drop {
+  0%, 12% {
+    opacity: 0;
+    transform: translateY(-38px) rotate(-5deg);
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  48% {
+    opacity: 1;
+    transform: translateY(0) rotate(2deg);
+  }
+
+  58% {
+    transform: translateY(-5px) rotate(-1deg);
+  }
+
+  68%, 100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+/* ==================== 3. MINI BURGER ==================== */
+
+.mini-burger-art {
+  aspect-ratio: 726 / 677 !important;
+  overflow: visible;
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.08));
+  animation: mini-burger-float 3.8s ease-in-out 5.1s infinite;
+}
+
+.mini-burger-art .mini-burger-ing {
+  position: absolute;
+  z-index: var(--layer);
+  animation: mini-ing-drop 1.15s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation-delay: var(--delay);
+}
+
+.mini-burger-art .mini-burger-ing img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: none;
+}
+
+.mini-bottom {
+  left: 4.821%;
+  top: 78.582%;
+  width: 91.322%;
+  --layer: 1;
+  --delay: 0.25s;
+  --from-x: -45px;
+  --from-r: -20deg;
+}
+
+.mini-patty {
+  left: 4.959%;
+  top: 64.549%;
+  width: 89.945%;
+  --layer: 2;
+  --delay: 0.55s;
+  --from-x: 50px;
+  --from-r: 25deg;
+}
+
+.mini-cheese {
+  left: 4.959%;
+  top: 55.391%;
+  width: 90.496%;
+  --layer: 3;
+  --delay: 0.85s;
+  --from-x: -38px;
+  --from-r: -28deg;
+}
+
+.mini-tomato {
+  left: 5.372%;
+  top: 46.086%;
+  width: 88.705%;
+  --layer: 4;
+  --delay: 1.15s;
+  --from-x: 42px;
+  --from-r: 22deg;
+}
+
+.mini-onion {
+  left: 7.851%;
+  top: 37.518%;
+  width: 84.022%;
+  --layer: 5;
+  --delay: 1.45s;
+  --from-x: -45px;
+  --from-r: -25deg;
+}
+
+.mini-lettuce {
+  left: 0%;
+  top: 19.202%;
+  width: 100%;
+  --layer: 6;
+  --delay: 1.75s;
+  --from-x: 35px;
+  --from-r: 20deg;
+}
+
+.mini-top {
+  left: 4.545%;
+  top: 0%;
+  width: 91.047%;
+  --layer: 7;
+  --delay: 2.05s;
+  --from-x: -30px;
+  --from-r: -18deg;
+}
+
+@keyframes mini-ing-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--from-x), -170px, 0)
+      rotate(var(--from-r)) scale(0.82);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate3d(0, 5px, 0) rotate(2deg) scale(1.03, 0.96);
+  }
+
+  86% {
+    transform: translate3d(0, -4px, 0) rotate(-1deg) scale(0.99, 1.02);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0) scale(1);
+  }
+}
+
+@keyframes mini-burger-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* ==================== 4. PLATE ROTATION ==================== */
+
+.plate-art img {
+  animation: plate-spin 13s linear infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+@keyframes plate-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 768px) {
+  .food .cards .card .product-art {
+    max-width: 160px;
+  }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .pizza-art .pizza-piece,
+  .fries-art .fries-falling,
+  .mini-burger-art,
+  .mini-burger-art .mini-burger-ing,
+  .plate-art img {
+    animation: none !important;
+  }
+
+  .pizza-art .pizza-piece {
+    transform: none !important;
+  }
+
+  .fries-art .fries-falling {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mini-burger-art .mini-burger-ing {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* =========================================
+   PRODUCT ANIMATION FIX
+========================================= */
+
+/* Stop old animations until hover */
+.pizza-art .pizza-piece,
+.fries-art img,
+.mini-burger-art,
+.mini-burger-art .mini-burger-ing,
+.plate-art img {
+  animation: none;
+}
+
+/* Move burger slightly upward */
+.mini-burger-art {
+  position: relative;
+  top: -22px;
+}
+
+/* ================= PIZZA ================= */
+
+@keyframes pizza-slices {
+  0%, 10% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  25% {
+    transform: translate(var(--dx), var(--dy))
+      rotate(var(--spin));
+  }
+
+  45%, 55% {
+    transform: translate(var(--dx), var(--dy))
+      rotate(calc(var(--spin) + 180deg));
+  }
+
+  70% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+
+  80% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(720deg);
+  }
+}
+
+/* ================= FRIES ================= */
+
+/* Animate the whole image instead of splitting it */
+.fries-art {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.fries-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: center bottom;
+}
+
+@keyframes fries-drop-clean {
+  0% {
+    opacity: 0;
+    transform: translateY(-65px) scale(0.85);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateY(5px) scale(1.04);
+  }
+
+  82% {
+    transform: translateY(-5px) scale(0.98);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ================= BURGER ================= */
+
+@keyframes mini-burger-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* ================= PLATE ================= */
+
+@keyframes plate-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   HOVER = RESTART ANIMATION FROM ZERO
+========================================= */
+
+/* Pizza */
+.pizza-art:hover .pizza-piece {
+  animation: pizza-slices 7s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+
+/* Fries */
+.fries-art:hover img {
+  animation: fries-drop-clean 1.5s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+/* Burger */
+.mini-burger-art:hover .mini-burger-ing {
+  animation: mini-ing-drop 1.15s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.mini-burger-art:hover {
+  animation: mini-burger-float 3.8s ease-in-out 2.3s infinite;
+}
+
+/* Plate */
+.plate-art:hover img {
+  animation: plate-spin 3s linear infinite;
+}
+
+/* Remove old fries split layers */
+.fries-art .fries-packet,
+.fries-art .fries-falling {
+  clip-path: none;
+}
+/* =========================================
+   FOOD ANIMATIONS - SCROLL TRIGGERED
+========================================= */
+
+/* إيقاف الأنيميشن قبل ظهور القسم */
+.food .pizza-art .pizza-piece,
+.food .fries-art img,
+.food .mini-burger-art .mini-burger-ing,
+.food .plate-art img,
+.food .mini-burger-art {
+  animation: none;
+}
+
+/* رفع البرجر حتى لا يغطي على الكلام */
+.food .mini-burger-art {
+  position: relative;
+  top: -22px;
+}
+
+/* =========================================
+   PIZZA
+========================================= */
+
+.food .pizza-rotation {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+
+.food .pizza-art .pizza-piece {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+}
+
+.food .cards.food-animated .pizza-piece {
+  animation: pizza-explode-assemble 3.5s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+.food .cards.food-animated .pizza-rotation {
+  animation: pizza-spin 8s linear 3.7s infinite;
+}
+
+@keyframes pizza-explode-assemble {
+  0%, 12% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  30% {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--spin));
+  }
+
+  55%, 65% {
+    transform: translate(var(--dx), var(--dy))
+      rotate(calc(var(--spin) + 180deg));
+  }
+
+  85%, 100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+
+@keyframes pizza-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   FRIES
+========================================= */
+
+.food .cards.food-animated .fries-art img {
+  animation: fries-enter 1.6s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  transform-origin: center bottom;
+}
+
+@keyframes fries-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-65px) scale(0.85);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateY(5px) scale(1.04);
+  }
+
+  82% {
+    transform: translateY(-5px) scale(0.98);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   MINI BURGER
+========================================= */
+
+.food .cards.food-animated .mini-burger-ing {
+  animation: mini-ing-drop 1.15s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation-delay: var(--delay);
+}
+
+@keyframes mini-ing-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--from-x), -170px, 0)
+      rotate(var(--from-r)) scale(0.82);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate3d(0, 5px, 0)
+      rotate(2deg) scale(1.03, 0.96);
+  }
+
+  86% {
+    transform: translate3d(0, -4px, 0)
+      rotate(-1deg) scale(0.99, 1.02);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0)
+      rotate(0) scale(1);
+  }
+}
+
+/* =========================================
+   SPECIAL DISH
+========================================= */
+
+.food .cards.food-animated .plate-art img {
+  animation: plate-spin 13s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes plate-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .food .cards.food-animated .pizza-piece,
+  .food .cards.food-animated .pizza-rotation,
+  .food .cards.food-animated .fries-art img,
+  .food .cards.food-animated .mini-burger-ing,
+  .food .cards.food-animated .plate-art img {
+    animation: none !important;
+  }
+
+  .food .mini-burger-art {
+    top: 0;
+  }
+
+  .food .mini-burger-ing {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Burger position and text visibility */
+
+.food .mini-burger-art {
+  position: relative;
+  top: -45px;
+  z-index: 1;
+}
+
+.food .mini-burger-art ~ * {
+  position: relative;
+  z-index: 2;
+}
+.food .mini-burger-art {
+  top: -45px;
+}
+
+.food .mini-burger-art ~ * {
+  position: relative;
+  top: 15px;
+}
