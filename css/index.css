@@ -1830,30 +1830,83 @@ img {
 /* =========================================
    FRIES
 ========================================= */
+/* =================================
+   FRIES - SIZE & POSITION FIX
+================================= */
 
-.food .cards.food-animated .fries-art img {
-  animation: fries-enter 1.6s cubic-bezier(0.2, 0.75, 0.25, 1) both;
-  transform-origin: center bottom;
+.food .fries-packet {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  overflow: visible;
 }
 
-@keyframes fries-enter {
+/* الباكت */
+.food .fries-packet > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 5;
+}
+
+/* منطقة البطاطس */
+.food .fries-pieces {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* حجم ومكان كل بطاطساية */
+.food .fries-pieces .fry {
+  position: absolute;
+  width: 11px;
+  height: 55px;
+  object-fit: contain;
+  left: 50%;
+  bottom: 76px;
+  opacity: 0;
+  transform: translate(-50%, -150px);
+}
+
+/* تشغيل الأنيميشن */
+.food .cards.food-animated .fries-pieces .fry {
+  animation: fry-fall 0.8s ease-out var(--delay) forwards !important;
+}
+
+/* توزيع البطاطس */
+.fry-1 { --x: -27px; --delay: 0.2s; --angle: -10deg; }
+.fry-2 { --x: -18px; --delay: 0.65s; --angle: -5deg; }
+.fry-3 { --x: -9px; --delay: 1.1s; --angle: 3deg; }
+.fry-4 { --x: 0px; --delay: 1.55s; --angle: 0deg; }
+.fry-5 { --x: 9px; --delay: 2s; --angle: 5deg; }
+.fry-6 { --x: 18px; --delay: 2.45s; --angle: 10deg; }
+.fry-7 { --x: 27px; --delay: 2.9s; --angle: 2deg; }
+
+@keyframes fry-fall {
   0% {
     opacity: 0;
-    transform: translateY(-65px) scale(0.85);
+    transform: translate(calc(-50% + var(--x)), -150px)
+      rotate(var(--angle));
   }
 
-  65% {
+  70% {
     opacity: 1;
-    transform: translateY(5px) scale(1.04);
+    transform: translate(calc(-50% + var(--x)), 5px)
+      rotate(var(--angle));
   }
 
-  82% {
-    transform: translateY(-5px) scale(0.98);
+  85% {
+    transform: translate(calc(-50% + var(--x)), -3px)
+      rotate(var(--angle));
   }
 
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate(calc(-50% + var(--x)), 0)
+      rotate(var(--angle));
   }
 }
 
@@ -1951,4 +2004,130 @@ img {
 .food .mini-burger-art ~ * {
   position: relative;
   top: 15px;
+}
+
+/* =========================================
+   FRIES - COMPLETE (replaces all previous fries fixes)
+========================================= */
+
+.food .cards .card .fries-art .fries-packet {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  clip-path: none;
+  transition: transform 0.5s cubic-bezier(0.2, 0.75, 0.25, 1);
+
+  /* ---- للتظبيط ---- */
+  --lip: 9%;       /* الجدار الأمامي: موجب = أوطى = البطاطس تبان أكتر */
+  --base: 40%;     /* قاع البطاطس من تحت */
+  --fry-h: 50%;    /* طول الحتة */
+}
+
+.food .cards .card:hover .fries-art .fries-packet {
+  transform: translateY(-7px) scale(1.07) rotate(-2deg);
+}
+
+/* الباكت الأصلي = الخلفية */
+.food .cards .card .fries-art .fries-packet > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
+  z-index: 3;
+  opacity: 1;
+  transform: none;
+  transition: none;
+  animation: none;
+}
+
+/* البطاطس في النص */
+.food .cards .card .fries-art .fries-pieces {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  clip-path: none;
+}
+
+.food .cards .card .fries-art .fries-pieces .fry {
+  position: absolute;
+  left: calc(50% + var(--x));
+  bottom: calc(var(--base) + var(--lift, 0%));
+  height: var(--fry-h);
+  width: auto;
+  max-width: none;
+  margin: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) rotate(var(--a));
+  opacity: 0;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.22));
+  transition: none;
+}
+
+/* الجدار الأمامي للباكت فوق البطاطس */
+.food .cards .card .fries-art .fries-packet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: url("../img/packet.webp") center / contain no-repeat;
+  clip-path: polygon(
+    0% calc(24% + var(--lip)),
+    15% calc(31% + var(--lip)),
+    32% calc(36% + var(--lip)),
+    50% calc(38% + var(--lip)),
+    68% calc(36% + var(--lip)),
+    85% calc(30% + var(--lip)),
+    100% calc(22% + var(--lip)),
+    100% 100%,
+    0% 100%
+  );
+}
+
+/* تشغيل النزول لما القسم يظهر */
+.food .cards.food-animated .fries-art .fries-pieces .fry {
+  animation: fry-drop-final 0.9s ease-in var(--delay) both !important;
+}
+
+@keyframes fry-drop-final {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-130%) rotate(calc(var(--a) + 12deg));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  15% { opacity: 1; }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) rotate(var(--a));
+  }
+}
+
+/* التوزيع: مروحة منظمة، النص أعلى والأطراف أوطى */
+/* التوزيع: 11 حتة، مروحة منظمة، النص أعلى والأطراف أوطى */
+
+.fry-1 { --x: -17.5%; --a: -12deg; --lift: 1.5%; --delay: 2.4s; }
+.fry-2 { --x: -13%;  --a: -8deg;  --lift: 3%;   --delay: 1.7s; }
+.fry-3 { --x: -8.5%; --a: -5deg;  --lift: 4.5%; --delay: 1.0s; }
+.fry-4 { --x: -4%;   --a: -2deg;  --lift: 6%;   --delay: 0.3s; }
+.fry-5 { --x: 0%;    --a: 0deg;   --lift: 7%;   --delay: 0.1s; }
+.fry-6 { --x: 4%;    --a: 2deg;   --lift: 6%;   --delay: 0.6s; }
+.fry-7 { --x: 8.5%;  --a: 5deg;   --lift: 4.5%; --delay: 1.3s; }
+.fry-8 { --x: 13%;   --a: 8deg;   --lift: 3%;   --delay: 2.0s; }
+.fry-9 { --x: 17.5%; --a: 12deg;  --lift: 1.5%; --delay: 2.7s; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .food .cards .card .fries-art .fries-pieces .fry {
+    opacity: 1;
+  }
+  .food .cards.food-animated .fries-art .fries-pieces .fry {
+    animation: none !important;
+  }
 }
