@@ -2131,3 +2131,14 @@ img {
     animation: none !important;
   }
 }
+/* تأثير ناعم لما الكروت تتبدل */
+.food .cards .card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.food .header-arrows span {
+  user-select: none;
+}

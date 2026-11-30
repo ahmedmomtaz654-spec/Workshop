@@ -252,7 +252,7 @@
               <img src="img/packet.webp" alt="Empty fries packet" />
 
               <div class="fries-pieces">
-                
+
                 <img class="fry fry-1" src="img/potatto.webp" alt="" />
                 <img class="fry fry-2" src="img/potatto.webp" alt="" />
                 <img class="fry fry-3" src="img/potatto.webp" alt="" />
@@ -262,7 +262,7 @@
                 <img class="fry fry-7" src="img/potatto.webp" alt="" />
                 <img class="fry fry-8" src="img/potatto.webp" alt="" />
                 <img class="fry fry-9" src="img/potatto.webp" alt="" />
-               
+
               </div>
             </div>
           </div>
@@ -332,6 +332,40 @@
     if (foodSection && foodCards) {
       foodObserver.observe(foodSection);
     }
+
+
+    // ===== أسهم تقليب الكروت =====
+    const cardsWrap = document.querySelector(".food .cards");
+    const prevBtn = document.querySelector(".food .header-arrows span:first-child");
+    const nextBtn = document.querySelector(".food .header-arrows span:last-child");
+
+    if (cardsWrap && prevBtn && nextBtn) {
+      const cards = Array.from(cardsWrap.querySelectorAll(".card"));
+      let order = cards.map((_, i) => i); // الترتيب الحالي
+
+      function renderOrder() {
+        order.forEach((cardIndex, position) => {
+          cards[cardIndex].style.order = position;
+        });
+      }
+
+      function shift(direction) {
+        if (direction === "next") {
+          order.push(order.shift());   // أول كارت يروح آخر
+        } else {
+          order.unshift(order.pop());  // آخر كارت يجي أول
+        }
+        renderOrder();
+
+        // الزر اللي اتداس يبقى هو الـ active
+        prevBtn.classList.toggle("active", direction === "prev");
+        nextBtn.classList.toggle("active", direction === "next");
+      }
+
+      nextBtn.addEventListener("click", () => shift("next"));
+      prevBtn.addEventListener("click", () => shift("prev"));
+    }
+
   </script>
 
 </body>
