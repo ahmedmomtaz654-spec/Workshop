@@ -2142,3 +2142,27 @@ img {
 .food .header-arrows span {
   user-select: none;
 }
+/* =========================================
+   HERO - text appears after the burger finishes
+========================================= */
+
+.hero .hero-content h3,
+.hero .hero-content h1,
+.hero .hero-content p,
+.hero .hero-content button {
+  animation-name: hero-copy-reveal !important;
+  animation-duration: 0.85s !important;
+  animation-fill-mode: both !important;
+}
+
+.hero .hero-content h3 { animation-delay: 4.4s !important; }
+.hero .hero-content h1 { animation-delay: 4.6s !important; }
+.hero .hero-content p  { animation-delay: 4.8s !important; }
+.hero .hero-content button { animation-delay: 5.0s !important; }
+
+/* كلمة Beef: تظهر مع العنوان بعد ما البرجر يخلص */
+.hero .hero-vip {
+  animation:
+    chickenReveal 1s ease-out 4.6s both,
+    chickenGlow 3s ease-in-out 5.6s infinite !important;
+}
